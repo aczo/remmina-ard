@@ -34,6 +34,33 @@ user plugin directory:
 Then restart Remmina — the Apple Remote Desktop protocol will be
 available in the protocol dropdown.
 
+## Building from source
+
+Prefer building yourself (e.g. your Remmina version is not covered by
+the prebuilts, or you want the latest changes)? Two steps:
+
+1. Install the build dependencies:
+
+       sudo ./install_deps.sh
+
+   This script was verified on **Ubuntu 24.04** and installs everything
+   from standard repositories. On other distributions (or older Ubuntu
+   releases) it may need some tweaking — the required packages are
+   listed at the top of the script.
+
+2. Build the plugin:
+
+       ./build.sh
+
+   By default it builds against Remmina 1.4.44; pass a different release
+   as the first argument if needed (e.g. `./build.sh 1.4.43`). The
+   result is `build/plugins/ard/remmina-plugin-ard.so` — install it as
+   described in the [Prebuilt plugin](#prebuilt-plugin) section above
+   (copy it into `$HOME/.config/remmina/plugins`).
+
+Note: the build clones the Remmina source tree and needs network
+access; `build/` and `remmina/` are recreated from scratch on every run.
+
 ## Remote audio (optional): libfdk-aac
 
 Audio decoding uses the Fraunhofer FDK-AAC library, which is **not
