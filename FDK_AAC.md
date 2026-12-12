@@ -118,12 +118,3 @@ In the running app, the audio pipeline logs
   `deps/debs-audio/libfdk-aac2_2.0.2-3~ubuntu4_amd64.deb` and
   `libfdk-aac-dev_2.0.2-3~ubuntu4_amd64.deb`.
 
-## Reproducing the decode check (the `mac_eld/` proof)
-
-- `mac_eld/mac_eld_test.py` (run on the **Mac**): synthesises a tone,
-  encodes it to AAC-ELD-SBR via AudioToolbox, dumps the raw AUs + a
-  Mac-decoded reference PCM.
-- `mac_eld/linux_decode_check.py` (run on **Linux**): decodes those exact
-  AUs with libfdk-aac and compares to the Mac's PCM. Verdict on 3.0.0:
-  **PASS** — 100/100 AUs, correlation 1.0000 vs the Mac's own decode.
-  That is the confirmation that 3.0.0 decodes the Mac's real ELD-SBR.
