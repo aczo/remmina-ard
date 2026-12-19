@@ -1,4 +1,4 @@
-# Remmina ARD Plugin — Build & Install
+# Remmina Apple Remote Desktop Plugin
 
 Apple Remote Desktop (macOS Screen Sharing) protocol plugin for
 [Remmina](https://gitlab.com/Remmina/Remmina), including the
@@ -12,6 +12,10 @@ based on the work, concepts and findings of the
 libraries — it uses the target machine's own GTK, OpenSSL, zlib and
 FFmpeg runtime packages. The plugin is loaded by Remmina via
 `dlopen()` at startup.
+
+![Remmina with the ARD plugin connected to a Mac: a 4K video streaming over the H.264 media path](media/remmina_ard.jpg)
+
+*Remmina connected to a Mac via the ARD plugin — smooth video over the H.264 media path and 48kHz audio.*
 
 ## Prebuilt plugin
 
